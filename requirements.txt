@@ -1,12 +1,5 @@
-argparse
-logging
-math
-matplotlib
-numpy
-pandas
-pathlib
-torch
-typing
-scikit-learn
-seaborn
-sys
+matplotlib>=3.8
+numpy>=2.0
+pandas>=2.0
+seaborn>=0.13
+torch>=2.0

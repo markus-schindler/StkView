@@ -1,7 +1,8 @@
 #"/usr/bin/python
 # -*- coding: utf-8 -*-
 
-"""StkView.py: End-to-end quantitative analysis of stock price data.
+"""
+StkView.py: End-to-end quantitative analysis of stock price data.
 
 The script loads CSV data, cleans it, performs statistical analysis,
 creates a portfolio, computes risk metrics, visualizes correlations,
@@ -109,11 +110,14 @@ def descriptive_statistics(df: pd.DataFrame) -> pd.DataFrame:
 # Portfolio management #
 # -------------------- #
 
-def portfolio_selection(Path):
+def portfolio_selection(portfolio_path):
     try:
-        selection = pd.read_csv(Path, sep = ";")
-    except ValueError:
-        log.error("Portfolio.csv could not be loaded!")
+        selection = pd.read_csv(portfolio_path, sep = ";")
+    except Exception as exc:
+        log.error("Portfolio file could not be loaded: %s", exc)
+        raise RuntimeError(f"Could not load portfolio file: {portfolio_path}") from exc
+    if "Stock" not in selection.columns or "Weights" not in selection.columns:
+        raise ValueError("Portfolio file must contain 'Stock' and 'Weights' columns")
     weights = selection["Weights"].to_list()
     data = selection["Stock"].to_list()
     log.info("Portfolio.csv was loaded")
@@ -298,7 +302,7 @@ def plot_monte_carlo(
     for i in range(paths.shape[0]):
         plt.plot(x, paths[i], color= "dodgerblue", linewidth=0.1, alpha=0.3)
     plt.savefig(output_path, dpi = 300)
-    plt.close
+    plt.close()
     log.info("Monte Carlo plot saved to %s", output_path)
   
 # ---------- #

@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c.svg)](https://pytorch.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458.svg)](https://pandas.pydata.org/)
-[![License: Unlicense](https://img.shields.io/badge/License-Unlicense-green.svg)](https://github.cUnlicense)
+[![License: Unlicense](https://img.shields.io/badge/License-Unlicense-green.svg)](https://unlicense.org/)
 
 **StkView** is a comprehensive financial analysis pipeline designed to transform raw stock market data into actionable quantitative insights. The project integrates traditional statistical risk metrics, technical analysis indicators, and deep learning-based price forecasting.
 
